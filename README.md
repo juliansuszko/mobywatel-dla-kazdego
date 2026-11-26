@@ -40,7 +40,6 @@ gotowa publikacja na GitHub Pages (`.github/workflows/pages.yml`).
 - `web/src/ekrany/`: ekrany (każda trasa zwraca tytuł i treść)
 - `web/src/stan.jsx`: stan pokazu, forma zwracania się, czytanie na głos
 - `web/src/dane.js`: dane pokazowe
-- `KONCEPCJA.md`, `EKRANY.md`: koncepcja i mapa ekranów
 - `AUDYT-PROTOTYPU-MINISTRA.md`: analiza prototypu mobywatel.ai, z którym się porównujemy
 
 ## Jak to działa

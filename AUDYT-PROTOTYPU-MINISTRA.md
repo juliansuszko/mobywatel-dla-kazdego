@@ -56,7 +56,7 @@ Halina (84 lata) jest w danych tylko jako mama Ewy, która może zobaczyć jej r
 ## Wnioski dla naszego prototypu
 
 1. **Proaktywność uprawnień, nie tylko terminów:** „Czy wiesz, że możesz…” (PESEL, ulgi, świadczenia).
-2. **Żadnych ślepych uliczek:** aplikacja rozumie proste zdania, a gdy nie rozumie, proponuje prostą listę spraw albo kontakt z człowiekiem. (Pierwotnie planowaliśmy do tego Bielika; 26.11 zdecydowaliśmy, że prototyp działa bez AI.)
+2. **Żadnych ślepych uliczek:** aplikacja rozumie proste zdania, a gdy nie rozumie, proponuje prostą listę spraw albo kontakt z człowiekiem.
 3. **Tekst w jednostkach względnych** i przełącznik rozmiaru: 18–20 px na start, z możliwością powiększenia do 200% bez rozjeżdżania się układu.
 4. **Cele dotyku co najmniej 56 px,** bez nakładających się kart.
 5. **Ikony zawsze z podpisem.**
