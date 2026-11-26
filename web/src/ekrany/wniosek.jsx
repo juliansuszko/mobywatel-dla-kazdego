@@ -72,7 +72,7 @@ function Odbior() {
   const dom = ma(S, 'dom'), sluch = ma(S, 'sluch');
   const wybrany = S.ws?.urzad || (dom ? 'dom' : null);
   const tlumacz = S.ws?.tlumacz ?? sluch;
-  const opcje = dom ? ['dom', 'radom', 'ustronie'] : ['radom', 'ustronie'];
+  const opcje = dom ? ['dom', 'radom', 'filia'] : ['radom', 'filia'];
   return <>
     <Krok n={3} />
     <H1>Gdzie {p('złożysz', 'złoży Pani')} odciski palców i podpis?</H1>

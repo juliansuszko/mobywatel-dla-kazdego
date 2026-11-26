@@ -43,7 +43,7 @@ export const dalszyKrok = S => '#/' + KROKI_WNIOSKU[Math.min(S.ws?.krok || 0, 3)
 /* miejsca wizyty (odciski palców i wzór podpisu) i odbioru dowodu (dane pokazowe) */
 export const URZEDY = {
   radom: { nazwa: 'Urząd Miasta Radomia', gdzie: 'Centrum, 1,2 km od domu', dostep: ['podjazd i winda', 'pętla indukcyjna dla osób słabosłyszących'] },
-  ustronie: { nazwa: 'Punkt obsługi, osiedle Ustronie', gdzie: '2,8 km od domu, zwykle krótsza kolejka', dostep: ['wejście bez schodów', 'parking przy wejściu'] },
+  filia: { nazwa: 'Filia urzędu, punkt obsługi mieszkańców', gdzie: '2,8 km od domu, zwykle krótsza kolejka', dostep: ['wejście bez schodów', 'parking przy wejściu'] },
   dom: { nazwa: 'W domu', gdzie: 'Urzędnik przyjedzie do domu', dostep: [] }
 };
 

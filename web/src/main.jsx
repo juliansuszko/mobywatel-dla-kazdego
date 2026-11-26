@@ -2,6 +2,11 @@ import { Component, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StanProvider } from './stan.jsx';
 import App from './App.jsx';
+/* krój Inter dołączony do strony: bez zapytań do Google Fonts, adres IP odwiedzającego nie trafia do Google */
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import './style.css';
 
 /* Gdyby coś się zepsuło: zamiast pustego ekranu spokojny komunikat i droga powrotu. */
