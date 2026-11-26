@@ -68,7 +68,7 @@ export const TRUDNOSCI = [
 
 /* co jeszcze zmienia się w działaniu aplikacji (pokazywane po wyborze, żeby było jasne, co się stało) */
 export const skutki = p => ({
-  sluch: 'Przy kontakcie z konsultantem najpierw zaproponujemy czat i tłumacza języka migowego, a nie telefon.',
+  sluch: 'Przy kontakcie z konsultantem najpierw zaproponujemy czat i wideorozmowę z tłumaczem języka migowego, a nie telefon.',
   pamiec: 'Na ekranie startowym pokażemy jedną najważniejszą sprawę, a resztę schowamy niżej.',
   dom: 'Przy każdej sprawie powiemy, czy da się ją załatwić bez wychodzenia z domu. Na przykład po nowy dowód urzędnik może przyjść ' + p('do Ciebie.', 'do Pani.'),
   jezyk: 'Pisma z urzędów pokażemy w krótkich, prostych zdaniach.',

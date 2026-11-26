@@ -29,7 +29,7 @@ export default {
       <p>Nie dokładamy efektownych funkcji. Chcemy, żeby każdy szczegół był przemyślany dla osoby, która boi się urzędowych spraw albo ma kłopot z telefonem.</p>
       <Punkty lista={[
         <><b>Nie trzeba wiedzieć, o co zapytać.</b> Ekran startowy sam pokazuje, co jest ważne teraz: termin płatności, kończący się dowód, możliwość zastrzeżenia PESEL.</>,
-        <><b>Aplikacja dopasowuje się do człowieka.</b> Zamiast ustawień pyta, co sprawia trudność. To zmienia nie tylko wygląd, ale też działanie: osoba, która nie słyszy, dostaje najpierw czat i tłumacza języka migowego, a osoba, która nie wychodzi z domu, drogę bez wychodzenia.</>,
+        <><b>Aplikacja dopasowuje się do człowieka.</b> Zamiast ustawień pyta, co sprawia trudność. To zmienia nie tylko wygląd, ale też działanie: osoba, która nie słyszy, widzi na pierwszym miejscu czat i wideorozmowę z tłumaczem języka migowego zamiast telefonu, a osoba, która nie wychodzi z domu, drogę bez wychodzenia.</>,
         <><b>Bliska osoba pomaga bez pożyczania hasła.</b> Widzi tylko jedną sprawę, niczego nie wysyła sama, a dostęp wygasa.</>,
         <><b>Zawsze jest wyjście.</b> Na każdym kroku można przerwać, cofnąć albo porozmawiać z człowiekiem.</>,
         <><b>Szacunek w języku.</b> Domyślnie „Pani” i „Pan”, prostymi zdaniami, bez urzędowego żargonu.</>

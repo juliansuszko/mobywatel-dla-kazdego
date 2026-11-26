@@ -22,7 +22,7 @@ Problem. mObywatel i prototyp mobywatel.ai zakładają, że użytkownik wie, cze
 
 Nasza odpowiedź: aplikacja dopasowuje się do człowieka, a nie odwrotnie.
 
-1. „Co sprawia Pani trudność?” zamiast ustawień. Przy pierwszym uruchomieniu można zaznaczyć: słabo widzę, nie widzę, nie słyszę, trudno mi trafić w przyciski, urzędowy język jest trudny, łatwo zapominam, trudno mi wyjść z domu. Zmienia się działanie, nie tylko wygląd. Osoba głucha przy kontakcie z urzędem dostaje najpierw czat i tłumacza języka migowego, a nie telefon. Ktoś, kto nie wychodzi z domu, widzi drogę z wizytą urzędnika. Osoba z kłopotami z pamięcią widzi jedną sprawę naraz.
+1. „Co sprawia Pani trudność?” zamiast ustawień. Przy pierwszym uruchomieniu można zaznaczyć: słabo widzę, nie widzę, nie słyszę, trudno mi trafić w przyciski, urzędowy język jest trudny, łatwo zapominam, trudno mi wyjść z domu. Zmienia się działanie, nie tylko wygląd. Osoba głucha, gdy chce porozmawiać z konsultantem, widzi na pierwszym miejscu czat i wideorozmowę z tłumaczem języka migowego, a telefon na końcu. Ktoś, kto nie wychodzi z domu, widzi drogę z wizytą urzędnika. Osoba z kłopotami z pamięcią widzi jedną sprawę naraz.
 
 2. Nie trzeba wiedzieć, o co zapytać. Ekran startowy sam pokazuje, co jest ważne teraz: termin płatności, kończący się dowód, możliwość zastrzeżenia PESEL.
 
