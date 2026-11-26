@@ -68,6 +68,7 @@ export default {
 
       <h2>Kod i licencje</h2>
       <p>Kod napisaliśmy od nowa w React i Vite (licencja MIT). Krój pisma to Inter (licencja SIL Open Font License). Z prototypu mobywatel.ai Janusza Cieszyńskiego (licencja MIT) nie przejęliśmy kodu: posłużył nam do analizy i porównania. Nie używamy godła, logo ani grafik aplikacji mObywatel.</p>
+      <p>Kod źródłowy: <a href="https://github.com/juliansuszko/mobywatel-dla-kazdego">github.com/juliansuszko/mobywatel-dla-kazdego</a></p>
 
       <Btn href="#/start" w="big">Przejdź do prototypu</Btn>
     </>

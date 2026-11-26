@@ -1,6 +1,9 @@
 # mObywatel dla każdego (prototyp)
 
 Klikalny prototyp Koła Naukowego AI Red Team Lab PJATK na konkurs na lepszy prototyp mObywatela.
+
+**Prototyp online: https://mobywatel-dla-kazdego.netlify.app/**
+
 Pokazuje aplikację, która dopasowuje się do człowieka: do osoby starszej, niewidomej, głuchej,
 z drżeniem rąk albo do kogoś, kto nie wychodzi z domu.
 
@@ -29,8 +32,8 @@ npm run dev      # http://127.0.0.1:8810
 npm run build    # gotowa strona w web/dist
 ```
 
-Po wypchnięciu na gałąź `main` strona publikuje się sama na GitHub Pages
-(`.github/workflows/pages.yml`).
+Prototyp online stoi na Netlify (zawartość folderu `web/dist`). W repozytorium jest też
+gotowa publikacja na GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Struktura
 

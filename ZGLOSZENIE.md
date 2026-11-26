@@ -10,7 +10,7 @@ Koło Naukowe AI Red Team Lab PJATK
 (do uzupełnienia: miasto, w którym działa koło)
 
 ## Zgłaszam jako
-Zespół
+Uczniowie lub studenci
 
 ## Tytuł koncepcji
 mObywatel dla każdego: aplikacja, która dopasowuje się do człowieka
@@ -42,10 +42,10 @@ Prototyp działa w przeglądarce, bez logowania. Osoby i dane są fikcyjne. Przy
 <!-- OPIS-KONIEC -->
 
 ## Link do klikalnego prototypu
-(po publikacji: https://KONTO.github.io/NAZWA-REPOZYTORIUM/)
+https://mobywatel-dla-kazdego.netlify.app/
 
 ## Dodatkowy link
-(po publikacji: https://github.com/KONTO/NAZWA-REPOZYTORIUM)
+https://github.com/juliansuszko/mobywatel-dla-kazdego (kod źródłowy)
 
 ## Polskie modele i technologie
 Aplikacja nie korzysta z modeli językowych: sprawy urzędowe działają na przewidywalnych ekranach, a prosty język przygotowują ludzie. Prototyp to otwarty kod (React, Vite, licencja MIT) przygotowany przez polskie koło naukowe.
