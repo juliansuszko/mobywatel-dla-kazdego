@@ -2,12 +2,12 @@
 
 export const OSOBA = {
   imie: 'Halina', wolacz: 'Halino', nazwisko: 'Nowicka', pesel: '50031412346', urodzona: '14 marca 1950',
-  dowod: 'AYK 204517', dowodDo: '12 stycznia 2027', adres: 'ul. Słoneczna 4 m. 2, 26-600 Radom',
+  dowod: 'AYK 204517', dowodDo: '12 lutego 2027', adres: 'ul. Słoneczna 4 m. 2, 26-600 Radom',
   bliska: 'Anna', bliskaBier: 'Annę', bliskaDop: 'Anny', bliskaCel: 'Annie', bliskaNarz: 'Anną', bliskaRola: 'córka'
 };
 
 export const PISMO = {
-  kwota: '230 zł', termin: '15 listopada 2026', od: 'Urząd Miasta Radomia', co: 'podatek od domu', odebrane: '5 listopada 2026'
+  kwota: '111 zł', termin: '15 stycznia 2027', od: 'Urząd Miasta Radomia', co: 'opłata za śmieci', odebrane: '1 grudnia 2026'
 };
 
 export const SPRAWY_POMOCY = {
@@ -24,8 +24,8 @@ export const norm = t => t.toLowerCase().replace(/ł/g, 'l').normalize('NFD').re
 export const INTENCJE = [
   { re: /kredyt|pozycz|oszus|wyludz|pesel|zastrz|ukradl|kradzi|moje dane|bank|chwilowk/, href: '#/pesel', ikona: 'shield',
     tytul: 'Zastrzeż PESEL', opis: 'Ochrona przed kredytem wziętym na cudze dane' },
-  { re: /pism|list|nie rozumiem|wezwan|decyzj|urzad|podat|zaplac|placi|oplat|rachun/, href: '#/pismo', ikona: 'mail',
-    tytul: 'Pismo z urzędu, wyjaśnione prosto', opis: 'Podatek od domu: ' + PISMO.kwota + ' do 15 listopada' },
+  { re: /pism|list|nie rozumiem|wezwan|decyzj|urzad|podat|zaplac|placi|oplat|rachun|smiec|odpad/, href: '#/pismo', ikona: 'mail',
+    tytul: 'Pismo z urzędu, wyjaśnione prosto', opis: 'Opłata za śmieci: ' + PISMO.kwota + ' do 15 stycznia' },
   { re: /dowod|dokument|wazn|konczy|wygas|nowy dowod/, href: '#/dowod', ikona: 'id',
     tytul: 'Nowy dowód osobisty', opis: 'Obecny jest ważny do ' + OSOBA.dowodDo },
   { re: /pomoc|pomoz|corka|ania|anna|syn|wnuk|nie umiem|nie potrafie|nie wiem jak|trudn|sily|nie moge|isc do urzedu|niewidom|nie widze/,

@@ -24,9 +24,9 @@ function sprawyStartu(S, p) {
     </Karta>
   });
   if (!S.oplacone) k.push({
-    wiersz: ['#/pismo', 'mail', 'Zapłać podatek od domu do 15 listopada'],
-    karta: <Karta key="pismo" id="k1" ton="warn" tag="Termin: 15 listopada" tagTon="warn" ikona="mail" tytul={p('Masz', 'Ma Pani') + ' pismo z urzędu miasta'}>
-      <p>Chodzi o ostatnią ratę podatku od domu: <b>{PISMO.kwota}</b>.</p>
+    wiersz: ['#/pismo', 'mail', 'Zapłać za śmieci do 15 stycznia'],
+    karta: <Karta key="pismo" id="k1" ton="warn" tag="Termin: 15 stycznia" tagTon="warn" ikona="mail" tytul={p('Masz', 'Ma Pani') + ' pismo z urzędu miasta'}>
+      <p>Chodzi o opłatę za odbiór śmieci na początek roku: <b>{PISMO.kwota}</b>.</p>
       <Btn href="#/pismo">Wyjaśnij mi to pismo</Btn>
     </Karta>
   });
@@ -47,8 +47,8 @@ function sprawyStartu(S, p) {
     </Karta>
   });
   else if (S.wniosek === 'brak') k.push({
-    wiersz: ['#/dowod', 'id', 'Nowy dowód: obecny ważny do 12 stycznia'],
-    karta: <Karta key="dowod" id="k2" tag="Ważny do 12 stycznia" ikona="id" tytul={'Kończy się ' + p('Twój', 'Pani') + ' dowód osobisty'}>
+    wiersz: ['#/dowod', 'id', 'Nowy dowód: obecny ważny do 12 lutego'],
+    karta: <Karta key="dowod" id="k2" tag="Ważny do 12 lutego" ikona="id" tytul={'Kończy się ' + p('Twój', 'Pani') + ' dowód osobisty'}>
       <p>{dom
         ? <>Gdy choroba albo niepełnosprawność nie pozwala przyjść do urzędu, nowy dowód da się załatwić <b>bez wychodzenia z domu</b>: wniosek w aplikacji, urzędnik przyjdzie {p('do Ciebie', 'do Pani')}, a dowód odbierze bliska osoba.</>
         : <>Jest ważny do <b>{OSOBA.dowodDo}</b>. Warto zacząć wcześniej, bo trzeba dwa razy pójść do urzędu.</>}</p>
@@ -78,7 +78,7 @@ export const start = ({ S, p }) => {
   return {
     tytul: 'Start', tresc: <>
       <div className="greet">
-        <div><span className="when">Niedziela, 8 listopada</span><H1>Dzień dobry, {p('', 'Pani ')}{OSOBA.wolacz}</H1></div>
+        <div><span className="when">Wtorek, 8 grudnia</span><H1>Dzień dobry, {p('', 'Pani ')}{OSOBA.wolacz}</H1></div>
         <span className="avatar" aria-hidden="true">HN</span>
       </div>
       <a className="quick" href="#/dokument/dowod/pokaz">

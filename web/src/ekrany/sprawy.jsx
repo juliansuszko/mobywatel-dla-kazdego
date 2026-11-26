@@ -23,14 +23,14 @@ const peselGotowe = ({ p, zmien, toast }) => ({
 const pismoGotowe = ({ p, toast }) => ({
   tytul: 'Zapłacone', tresc: <>
     <Gotowe>Zapłacone. Dziękujemy.</Gotowe>
-    <Lead>W tym roku {p('nie masz', 'nie ma Pani')} już nic do zapłacenia za dom.</Lead>
+    <Lead>Za śmieci do końca marca {p('nie masz', 'nie ma Pani')} już nic do zapłacenia.</Lead>
     <h2>Potwierdzenie zapłaty</h2>
     <Dane wiersze={[
       ['Komu', PISMO.od],
-      ['Za co', 'Podatek od domu, ostatnia rata 2026'],
+      ['Za co', 'Opłata za śmieci, styczeń–marzec 2027'],
       ['Kwota', PISMO.kwota],
-      ['Kiedy', '8 listopada 2026'],
-      ['Numer potwierdzenia', 'RD/2026/11/48213']
+      ['Kiedy', '8 grudnia 2026'],
+      ['Numer potwierdzenia', 'RD/2026/12/48213']
     ]} />
     <p className="muted small">Potwierdzenie zostaje w zakładce Sprawy, w części „Załatwione”.</p>
     <Btn href="#/start" w="big">Wróć na start</Btn>
@@ -40,9 +40,9 @@ const pismoGotowe = ({ p, toast }) => ({
 
 const LIST = `Szanowna Pani,
 
-uprzejmie przypominam, iż zgodnie z decyzją ustalającą wysokość podatku od nieruchomości na rok 2026, termin płatności IV raty podatku przypada na dzień 15 listopada 2026 r. Kwota raty wynosi 230,00 zł.
+uprzejmie przypominam, iż zgodnie z uchwałą Rady Miejskiej w sprawie terminu, częstotliwości i trybu uiszczania opłaty za gospodarowanie odpadami komunalnymi, opłatę za I kwartał 2027 r. należy wnieść w terminie do dnia 15 stycznia 2027 r. Kwota opłaty wynosi 111,00 zł.
 
-W przypadku niedotrzymania terminu płatności od zaległości podatkowej naliczane będą odsetki za zwłokę zgodnie z art. 53 ustawy z dnia 29 sierpnia 1997 r. Ordynacja podatkowa.
+W przypadku niedotrzymania terminu płatności od zaległości z tytułu opłaty naliczane będą odsetki za zwłokę zgodnie z art. 53 ustawy z dnia 29 sierpnia 1997 r. Ordynacja podatkowa.
 
 Wpłaty należy dokonać na indywidualny rachunek bankowy wskazany w decyzji lub za pośrednictwem usługi ePłatności.
 
@@ -143,17 +143,17 @@ export default {
     tytul: 'Pismo z urzędu', hero: ['mail', 'red'], tresc: <>
       <span className="tag warn">Termin: {PISMO.termin}</span>
       <H1>Pismo z urzędu, wyjaśnione prosto</H1>
-      <div className="sender"><Ikona n="mail" /><span><b>{PISMO.od}</b><span>Przyszło 5 listopada do {p('Twojej', 'Pani')} skrzynki w aplikacji</span></span></div>
+      <div className="sender"><Ikona n="mail" /><span><b>{PISMO.od}</b><span>Przyszło 1 grudnia do {p('Twojej', 'Pani')} skrzynki w aplikacji</span></span></div>
       {ctx.S.prosty ? <>
         <ul className="easy">
           <li><Ikona n="mail" />Urząd miasta przysłał list.</li>
-          <li><Ikona n="home" />To podatek za {p('Twój', 'Pani')} dom.</li>
+          <li><Ikona n="home" />To opłata za odbiór śmieci z {p('Twojego', 'Pani')} domu.</li>
           <li><Ikona n="card" />Trzeba zapłacić {PISMO.kwota}.</li>
-          <li><Ikona n="clock" />Termin: 15 listopada.</li>
+          <li><Ikona n="clock" />Termin: 15 stycznia.</li>
           <li><Ikona n="check" />Nic więcej nie trzeba robić.</li>
         </ul>
       </> : <>
-        <Lead>Urząd miasta przypomina o <b>ostatniej racie podatku od {p('Twojego', 'Pani')} domu</b> w tym roku.</Lead>
+        <Lead>Urząd miasta przypomina o <b>opłacie za odbiór śmieci</b> z {p('Twojego', 'Pani')} domu za styczeń, luty i marzec.</Lead>
         <div className="facts">
           <div className="fact"><span>Ile zapłacić</span><b>{PISMO.kwota}</b></div>
           <div className="fact"><span>Do kiedy</span><b>{PISMO.termin}</b></div>
@@ -182,7 +182,7 @@ export default {
     tytul: 'Zapłać', hero: ['card', 'blue'], tresc: <>
       <H1>{p('Sprawdź i zapłać', 'Proszę sprawdzić i zapłacić')}</H1>
       <Dane wiersze={[
-        ['Za co', 'Podatek od domu, ostatnia rata 2026'],
+        ['Za co', 'Opłata za śmieci, styczeń–marzec 2027'],
         ['Komu', PISMO.od],
         ['Kwota', PISMO.kwota],
         ['Skąd', p('Z Twojego', 'Z Pani') + ' konta w banku']
@@ -199,8 +199,8 @@ export default {
       tytul: 'Przypomnienie', hero: ['clock', 'blue'], tresc: <>
         <H1>{p('Kiedy mam Ci przypomnieć?', 'Kiedy przypomnieć?')}</H1>
         <Lead>Termin płatności to {PISMO.termin}.</Lead>
-        <Btn w="big second" onClick={() => wybierz('12 listopada')}>3 dni wcześniej, 12 listopada</Btn>
-        <Btn w="big second" onClick={() => wybierz('14 listopada')}>Dzień wcześniej, 14 listopada</Btn>
+        <Btn w="big second" onClick={() => wybierz('12 stycznia')}>3 dni wcześniej, 12 stycznia</Btn>
+        <Btn w="big second" onClick={() => wybierz('14 stycznia')}>Dzień wcześniej, 14 stycznia</Btn>
       </>
     };
   },
@@ -238,7 +238,7 @@ export default {
           ? <Btn href={dalszyKrok(S)} w="big" ikona="id">Dokończ wniosek (zrobione {S.ws.krok} z 4)</Btn>
           : <Btn href="#/wniosek" w="big" ikona="id">Złóż wniosek</Btn>}
         <Btn href="#/prosba/dowod" w="second" ikona="heart">Poproś {OSOBA.bliskaBier} o pomoc</Btn>
-        <Btn href="#/dowod/przypomniane" w="second" ikona="clock">Przypomnij mi 1 grudnia</Btn>
+        <Btn href="#/dowod/przypomniane" w="second" ikona="clock">Przypomnij mi 4 stycznia</Btn>
       </>
     };
   },
@@ -246,7 +246,7 @@ export default {
     const po = S.wniosek === 'wyslany';
     return {
       tytul: 'Przypomnimy', tresc: <>
-        <Gotowe>{po ? 'Przypomnimy dzień przed wizytą' : 'Przypomnimy ' + p('Ci', 'Pani') + ' 1 grudnia'}</Gotowe>
+        <Gotowe>{po ? 'Przypomnimy dzień przed wizytą' : 'Przypomnimy ' + p('Ci', 'Pani') + ' 4 stycznia'}</Gotowe>
         <Lead>{po ? p('Dostaniesz', 'Dostanie Pani') + ' powiadomienie z adresem urzędu i godziną. Przypomnimy też o odbiorze dowodu.' : 'Wtedy zostanie jeszcze ponad miesiąc, żeby spokojnie złożyć wniosek o nowy dowód.'}</Lead>
         <Btn href="#/start" w="big">Wróć na start</Btn>
       </>
@@ -348,8 +348,8 @@ export default {
     const doZrobienia = [], zalatwione = [];
     (S.pesel ? zalatwione : doZrobienia).push(<Wiersz key="p" href="#/pesel" ikona="shield" tytul="Zastrzeżenie PESEL"
       opis={S.pesel ? 'Zastrzeżony. Można cofnąć w każdej chwili' : 'Ochrona przed kredytem na cudze dane'} />);
-    (S.oplacone ? zalatwione : doZrobienia).push(<Wiersz key="o" href="#/pismo" ikona="mail" tytul="Podatek od domu"
-      opis={S.oplacone ? 'Zapłacone 8 listopada. Zobacz potwierdzenie' : PISMO.kwota + ', termin 15 listopada'} />);
+    (S.oplacone ? zalatwione : doZrobienia).push(<Wiersz key="o" href="#/pismo" ikona="mail" tytul="Opłata za śmieci"
+      opis={S.oplacone ? 'Zapłacone 8 grudnia. Zobacz potwierdzenie' : PISMO.kwota + ', termin 15 stycznia'} />);
     doZrobienia.push(<Wiersz key="d" href={S.wniosek === 'wyslany' ? '#/dowod/status' : S.ws?.krok > 0 ? dalszyKrok(S) : '#/dowod'} ikona="id" tytul="Nowy dowód osobisty"
       opis={S.wniosek === 'wyslany' ? 'Wniosek wysłany. Urząd przygotowuje dowód' : S.wniosek === 'do_zatwierdzenia' ? 'Wniosek czeka na ' + p('Twoje', 'Pani') + ' zatwierdzenie' : S.ws?.krok > 0 ? 'Wniosek rozpoczęty: zrobione ' + S.ws.krok + ' z 4' : 'Obecny jest ważny do ' + OSOBA.dowodDo} />);
     return {

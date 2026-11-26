@@ -110,7 +110,7 @@ function KartaDok({ href, klasa, rodzaj, tytul, kto, status, ostrzezenie, link }
 
 export const DOK = {
   dowod: link => <KartaDok link={link} href="#/dokument/dowod" klasa="doc-dowod" rodzaj="mDowód" tytul="Dowód osobisty"
-    kto="HALINA NOWICKA" status="Ważny do 12 stycznia 2027" ostrzezenie />,
+    kto="HALINA NOWICKA" status="Ważny do 12 lutego 2027" ostrzezenie />,
   leg: link => <KartaDok link={link} href="#/dokument/legitymacja" klasa="doc-leg" rodzaj="ZUS" tytul="Legitymacja emeryta"
     kto="HALINA NOWICKA" status="Ważna bezterminowo" />,
   auto: link => <KartaDok link={link} href="#/dokument/auto" klasa="doc-auto" rodzaj="Pojazd" tytul="Fiat Panda"

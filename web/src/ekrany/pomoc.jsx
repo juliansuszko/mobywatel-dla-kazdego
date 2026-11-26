@@ -74,10 +74,10 @@ function TelefonAnny() {
     </Karta>;
   else tresc =
     <Karta id="a4" ton="ask" tag="Nowa prośba" tagTon="ok" ikona="mail" tytul="Mama prosi o pomoc: pismo z urzędu miasta">
-      <p>To ostatnia rata podatku od domu mamy: <b>{PISMO.kwota}</b> do {PISMO.termin}.</p>
+      <p>To opłata za odbiór śmieci z domu mamy: <b>{PISMO.kwota}</b> do {PISMO.termin}.</p>
       <Btn ikona="phone" onClick={() => polaczenie('Dzwonię do mamy… (połączenie udawane)', 2000)}>Zadzwoń do mamy</Btn>
       <Jednorazowy w="second" tekst="Przypomnij mamie o płatności" toastTekst="Mama dostanie przypomnienie"
-        potem="Mama dostanie przypomnienie 14 listopada" />
+        potem="Mama dostanie przypomnienie 14 stycznia" />
     </Karta>;
   return <><H1>Dzień dobry, Anno</H1>{pytanie}{tresc}</>;
 }
@@ -191,7 +191,7 @@ export default {
         <fieldset className="pick"><legend>1. Zdjęcie mamy</legend>
           <p className="small muted">Musi być aktualne, zrobione najwyżej 6 miesięcy temu.</p>
           <Wybor wybrany={S.foto}
-            ex={S.foto ? 'Dodano zdjęcie z 6 listopada 2026' : 'Dodaj zdjęcie'}
+            ex={S.foto ? 'Dodano zdjęcie z 6 grudnia 2026' : 'Dodaj zdjęcie'}
             lbl={S.foto ? 'Dotknij, aby zmienić' : 'Z aparatu albo z galerii (w pokazie: udawane)'}
             onClick={() => zmien(d => { d.foto = true; dopisz(d, OSOBA.bliska, 'dodała Twoje zdjęcie do wniosku.', 'dodała Pani zdjęcie do wniosku.'); })} />
         </fieldset>
@@ -219,7 +219,7 @@ export default {
       <Dane wiersze={[
         ['Imię i nazwisko', OSOBA.imie + ' ' + OSOBA.nazwisko],
         ['Adres', OSOBA.adres],
-        ['Zdjęcie', 'Dodane przez ' + OSOBA.bliskaBier + ', 6 listopada 2026'],
+        ['Zdjęcie', 'Dodane przez ' + OSOBA.bliskaBier + ', 6 grudnia 2026'],
         ['Wizyta i odbiór', S.trudnosci.includes('dom') ? p('Urzędnik przyjedzie do Ciebie', 'Urzędnik przyjedzie do Pani') : 'Urząd Miasta Radomia']
       ]} />
       <h2>Co będzie dalej</h2>
