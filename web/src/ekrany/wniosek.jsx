@@ -75,17 +75,17 @@ function Odbior() {
   const opcje = dom ? ['dom', 'radom', 'ustronie'] : ['radom', 'ustronie'];
   return <>
     <Krok n={3} />
-    <H1>Gdzie {p('odbierzesz', 'odbierze Pani')} dowód?</H1>
-    <Lead>Odbiór to jedyna wizyta. Wtedy urząd pobiera odciski palców i wzór podpisu, dlatego trzeba być osobiście.</Lead>
+    <H1>Gdzie {p('złożysz', 'złoży Pani')} odciski palców i podpis?</H1>
+    <Lead>Tego nie da się zrobić przez telefon ani przez pełnomocnika. To krótka wizyta.{wybrany !== 'dom' && <> W tym samym urzędzie {p('odbierzesz', 'odbierze Pani')} potem gotowy dowód.</>}</Lead>
     {opcje.map(k => {
       const u = URZEDY[k];
       return <Wybor key={k} wybrany={wybrany === k}
         ex={k === 'dom' ? p('U Ciebie w domu', 'U Pani w domu') : u.nazwa}
-        lbl={k === 'dom' ? 'Urzędnik przywiezie dowód i pobierze odciski palców i wzór podpisu. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść.' : u.gdzie + '. ' + u.dostep.join(', ') + '.'}
+        lbl={k === 'dom' ? 'Urzędnik przyjedzie z urządzeniem do odcisków palców. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść. Gotowy dowód odbierze wtedy za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.' : u.gdzie + '. ' + u.dostep.join(', ') + '.'}
         onClick={() => zmien(d => { d.ws = { ...d.ws, urzad: k }; })} />;
     })}
-    {wybrany !== 'dom' && <Zaznacz wl={tlumacz} ikona="ucho" tytul="Tłumacz języka migowego przy odbiorze"
-      opis="Bezpłatny. Zamówimy go wcześniej" onClick={() => zmien(d => { d.ws = { ...d.ws, tlumacz: !tlumacz }; })} />}
+    {wybrany !== 'dom' && <Zaznacz wl={tlumacz} ikona="ucho" tytul="Tłumacz języka migowego w urzędzie"
+      opis="Bezpłatny, na wizytę i przy odbiorze. Zamówimy go wcześniej" onClick={() => zmien(d => { d.ws = { ...d.ws, tlumacz: !tlumacz }; })} />}
     <Btn w="big" aria-disabled={wybrany ? undefined : 'true'}
       onClick={() => wybrany && dalej(zmien, 3, '#/wniosek/podpis', { urzad: wybrany, tlumacz: wybrany !== 'dom' && tlumacz })}>Dalej</Btn>
     {!wybrany && <p className="muted small">{p('Wybierz', 'Proszę wybrać')} jedno miejsce.</p>}
@@ -106,10 +106,10 @@ export default {
         <Punkty ol lista={[
           <><b>Sprawdzenie danych</b> z rejestru.</>,
           <><b>Zdjęcie</b>: telefonem albo od fotografa.</>,
-          <><b>Miejsce odbioru</b> dowodu.</>,
-          <><b>Podpis w telefonie</b>: odciskiem palca albo kodem PIN.</>
+          <><b>Urząd na wizytę</b>, na której złoży się odciski palców i podpis.</>,
+          <><b>Potwierdzenie w telefonie</b>: odciskiem palca albo kodem PIN.</>
         ]} />
-        <p>Nic nie zostanie wysłane, dopóki {p('nie podpiszesz', 'nie podpisze Pani')} wniosku w ostatnim kroku.</p>
+        <p>Nic nie zostanie wysłane, dopóki {p('nie potwierdzisz', 'nie potwierdzi Pani')} wniosku w ostatnim kroku.</p>
         {krok > 0 && krok < 4
           ? <><Btn href={'#/' + KROKI[krok]} w="big">Dokończ od kroku {krok + 1}</Btn>
               <Btn href="#/wniosek/dane" w="second">Zacznij od początku</Btn></>
@@ -149,24 +149,25 @@ export default {
   }),
 
   'wniosek/zdjecie': () => ({ tytul: 'Zdjęcie', tresc: <Zdjecie /> }),
-  'wniosek/odbior': () => ({ tytul: 'Miejsce odbioru', tresc: <Odbior /> }),
+  'wniosek/odbior': () => ({ tytul: 'Wizyta w urzędzie', tresc: <Odbior /> }),
 
   'wniosek/podpis': ({ S, p, potwierdz }) => {
     const u = URZEDY[S.ws?.urzad || 'radom'];
     return {
-      tytul: 'Sprawdź i podpisz', tresc: <>
+      tytul: 'Sprawdź i wyślij', tresc: <>
         <Krok n={4} />
-        <H1>{p('Sprawdź i podpisz wniosek', 'Proszę sprawdzić i podpisać wniosek')}</H1>
+        <H1>{p('Sprawdź i wyślij wniosek', 'Proszę sprawdzić i wysłać wniosek')}</H1>
         <Dane wiersze={[
           ['Wniosek', 'Nowy dowód osobisty'],
           ['Dla', OSOBA.imie + ' ' + OSOBA.nazwisko],
           ['Zdjęcie', 'Dodane dziś, spełnia wymagania'],
-          ['Odbiór', S.ws?.urzad === 'dom' ? p('U Ciebie w domu', 'U Pani w domu') : u.nazwa],
-          ...(S.ws?.tlumacz ? [['Przy odbiorze', 'Tłumacz języka migowego']] : []),
+          ['Odciski palców i podpis', S.ws?.urzad === 'dom' ? p('U Ciebie w domu', 'U Pani w domu') : u.nazwa],
+          ['Odbiór dowodu', S.ws?.urzad === 'dom' ? 'Bliska osoba z pełnomocnictwem' : u.nazwa],
+          ...(S.ws?.tlumacz ? [['W urzędzie', 'Tłumacz języka migowego']] : []),
           ['Opłata', 'Bezpłatnie']
         ]} />
-        <p>{p('Podpiszesz', 'Podpisze Pani')} odciskiem palca albo kodem PIN, tak jak przy logowaniu.</p>
-        <Btn w="big" onClick={() => potwierdz('#/wniosek/gotowe', 'wniosekSam')}>Podpisz i wyślij</Btn>
+        <p>{p('Potwierdzisz', 'Potwierdzi Pani')} odciskiem palca w telefonie albo kodem PIN, tak jak przy logowaniu.</p>
+        <Btn w="big" onClick={() => potwierdz('#/wniosek/gotowe', 'wniosekSam')}>Potwierdź i wyślij</Btn>
         <Btn href="#/wniosek/odbior" w="second">Wróć i popraw</Btn>
       </>
     };
@@ -177,10 +178,12 @@ export default {
     return {
       tytul: 'Wniosek wysłany', tresc: <>
         <Gotowe>Gotowe. Wniosek jest wysłany.</Gotowe>
-        <Lead>Urząd przygotuje dowód, zwykle w ciągu 30 dni. {p('Napiszemy do Ciebie', 'Napiszemy do Pani')}, gdy będzie gotowy.</Lead>
-        <p>{dom
-          ? 'Wtedy urząd zadzwoni, żeby umówić dzień, w którym urzędnik przywiezie dowód.'
-          : 'Miejsce odbioru: ' + URZEDY[S.urzad || 'radom'].nazwa + '. ' + p('Pójdziesz tam raz', 'Pójdzie Pani tam raz') + ', a urząd pobierze wtedy odciski palców i wzór podpisu.'}</p>
+        <Lead>{dom
+          ? <>Teraz urząd zadzwoni, żeby umówić dzień. Urzędnik przyjedzie {p('do Ciebie', 'do Pani')} i pobierze odciski palców i wzór podpisu.</>
+          : <>Teraz krótka wizyta: {URZEDY[S.urzad || 'radom'].nazwa}. Tam {p('złożysz', 'złoży Pani')} odciski palców i wzór podpisu. {p('Napiszemy do Ciebie', 'Napiszemy do Pani')} z propozycją terminu.</>}</Lead>
+        <p>Potem urząd przygotuje dowód, zwykle w ciągu 30 dni. {dom
+          ? 'Gotowy dowód może odebrać za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.'
+          : 'Odbiór w tym samym urzędzie.'}</p>
         <p className="muted small">Obecny dowód jest ważny do {OSOBA.dowodDo}. Do tego czasu {p('możesz', 'może Pani')} go normalnie używać.</p>
         <Btn href="#/dowod/status" w="big">Zobacz, co dalej</Btn>
         <Btn href="#/start" w="second">Wróć na start</Btn>

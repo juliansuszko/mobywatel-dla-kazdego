@@ -40,11 +40,11 @@ export const rozpoznaj = t => { const n = norm(t); return INTENCJE.filter(i => i
 export const KROKI_WNIOSKU = ['wniosek/dane', 'wniosek/zdjecie', 'wniosek/odbior', 'wniosek/podpis'];
 export const dalszyKrok = S => '#/' + KROKI_WNIOSKU[Math.min(S.ws?.krok || 0, 3)];
 
-/* miejsca odbioru dowodu (dane pokazowe) */
+/* miejsca wizyty (odciski palców i wzór podpisu) i odbioru dowodu (dane pokazowe) */
 export const URZEDY = {
   radom: { nazwa: 'Urząd Miasta Radomia', gdzie: 'Centrum, 1,2 km od domu', dostep: ['Podjazd i winda', 'Pętla indukcyjna dla osób słabosłyszących'] },
   ustronie: { nazwa: 'Punkt obsługi, osiedle Ustronie', gdzie: '2,8 km od domu, mniejsze kolejki', dostep: ['Wejście bez schodów', 'Parking przy wejściu'] },
-  dom: { nazwa: 'W domu', gdzie: 'Urzędnik przywiezie dowód', dostep: [] }
+  dom: { nazwa: 'W domu', gdzie: 'Urzędnik przyjedzie do domu', dostep: [] }
 };
 
 export const PRZYKLADY = [

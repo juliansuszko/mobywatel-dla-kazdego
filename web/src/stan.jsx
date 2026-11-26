@@ -45,7 +45,7 @@ function wykonaj(d, akcja) {
     dopisz(d, 'Ty', 'złożyłaś wniosek o nowy dowód.', 'złożyła wniosek o nowy dowód.');
     return;
   }
-  if (akcja === 'zatwierdz') { d.wniosek = 'wyslany'; dopisz(d, 'Ty', 'zatwierdziłaś i wysłałaś wniosek o nowy dowód.', 'zatwierdziła i wysłała wniosek o nowy dowód.'); return; }
+  if (akcja === 'zatwierdz') { d.wniosek = 'wyslany'; if (d.trudnosci.includes('dom')) d.urzad = 'dom'; dopisz(d, 'Ty', 'zatwierdziłaś i wysłałaś wniosek o nowy dowód.', 'zatwierdziła i wysłała wniosek o nowy dowód.'); return; }
   if (akcja === 'pesel') dopisz(d, 'Ty', 'zastrzegłaś PESEL.', 'zastrzegła PESEL.');
   if (akcja === 'oplacone') dopisz(d, 'Ty', 'zapłaciłaś ' + PISMO.kwota + ' podatku od domu.', 'zapłaciła ' + PISMO.kwota + ' podatku od domu.');
   if (akcja === 'wizytaDom') dopisz(d, 'Ty', 'poprosiłaś urząd o wizytę urzędnika w domu.', 'poprosiła urząd o wizytę urzędnika w domu.');

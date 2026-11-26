@@ -200,15 +200,18 @@ export default {
         <span className="tag">Ważny do {OSOBA.dowodDo}</span>
         <H1>Jak dostać nowy dowód</H1>
         {dom && <Dopasowane>{p('Zaznaczyłaś, że trudno Ci', 'Zaznaczyła Pani, że trudno Pani')} wyjść z domu. Pokazujemy drogę bez wychodzenia.</Dopasowane>}
-        <Lead>{dom ? 'To trzy kroki. Żaden nie wymaga wyjścia z domu.' : 'To trzy kroki. Tylko odbiór wymaga wyjścia z domu.'}</Lead>
+        <Lead>{dom ? 'To cztery kroki. Żaden nie wymaga wyjścia z domu.' : 'To cztery kroki. Dwa wymagają pójścia do urzędu.'}</Lead>
         <Punkty ol lista={[
           <><b>Wniosek w aplikacji</b>, około 5 minut. Dane wpiszemy {p('za Ciebie', 'za Panią')}.</>,
+          dom
+            ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść do urzędu.</>
+            : <><b>Krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Tego nikt nie zrobi za {p('Ciebie', 'Panią')}.</>,
           <><b>Urząd przygotuje dowód</b>, zwykle w ciągu 30 dni.</>,
           dom
-            ? <><b>Urzędnik przywiezie dowód</b> i pobierze odciski palców i wzór podpisu {p('u Ciebie', 'u Pani')} w domu. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść do urzędu.</>
-            : <><b>Odbiór w urzędzie.</b> Wtedy też urząd pobierze odciski palców i wzór podpisu. To jedyna wizyta.</>
+            ? <><b>Gotowy dowód odbierze bliska osoba</b> z pełnomocnictwem, na przykład {OSOBA.bliska}.</>
+            : <><b>Odbiór dowodu</b> w tym samym urzędzie.</>
         ]} />
-        {sluch && !dom && <Dopasowane>Przy odbiorze {p('masz', 'ma Pani')} prawo do bezpłatnego tłumacza języka migowego. Zamówimy go razem z wnioskiem.</Dopasowane>}
+        {sluch && !dom && <Dopasowane>W urzędzie {p('masz', 'ma Pani')} prawo do bezpłatnego tłumacza języka migowego. Zamówimy go razem z wnioskiem.</Dopasowane>}
         {S.ws?.krok > 0 && S.ws.krok < 4
           ? <Btn href={dalszyKrok(S)} w="big" ikona="id">Dokończ wniosek (zrobione {S.ws.krok} z 4)</Btn>
           : <Btn href="#/wniosek" w="big" ikona="id">Złóż wniosek</Btn>}
@@ -221,27 +224,30 @@ export default {
     const po = S.wniosek === 'wyslany';
     return {
       tytul: 'Przypomnimy', tresc: <>
-        <Gotowe>{po ? 'Przypomnimy, gdy dowód będzie gotowy' : 'Przypomnimy ' + p('Ci', 'Pani') + ' 1 grudnia'}</Gotowe>
-        <Lead>{po ? p('Dostaniesz', 'Dostanie Pani') + ' powiadomienie z adresem urzędu i godzinami otwarcia.' : 'Wtedy zostanie jeszcze ponad miesiąc, żeby spokojnie złożyć wniosek o nowy dowód.'}</Lead>
+        <Gotowe>{po ? 'Przypomnimy dzień przed wizytą' : 'Przypomnimy ' + p('Ci', 'Pani') + ' 1 grudnia'}</Gotowe>
+        <Lead>{po ? p('Dostaniesz', 'Dostanie Pani') + ' powiadomienie z adresem urzędu i godziną. Przypomnimy też o odbiorze dowodu.' : 'Wtedy zostanie jeszcze ponad miesiąc, żeby spokojnie złożyć wniosek o nowy dowód.'}</Lead>
         <Btn href="#/start" w="big">Wróć na start</Btn>
       </>
     };
   },
   'dowod/status': ({ S, p, potwierdz }) => {
-    const dom = S.urzad === 'dom' || ma(S, 'dom');
+    const dom = S.urzad === 'dom' || S.wizytaDom;
     return {
       tytul: 'Nowy dowód: postęp', hero: ['id', 'blue'], tresc: <>
         <H1>Nowy dowód: co dalej</H1>
         <ol className="timeline">
           <li className="done"><b>Wniosek wysłany</b><span>Dziś</span></li>
-          <li className="now"><b>Urząd przygotowuje dowód</b><span>Zwykle do 30 dni</span></li>
           {dom
-            ? <li><b>Urzędnik przywiezie dowód {p('do Ciebie', 'do Pani')}</b><span>{S.wizytaDom || S.urzad === 'dom' ? 'Urząd zadzwoni, żeby umówić dzień' : 'Wizyta jeszcze nie umówiona'}. Wtedy też odciski palców i wzór podpisu</span></li>
-            : <li><b>Odbiór: {URZEDY[S.urzad || 'radom'].nazwa}</b><span>Napiszemy, gdy dowód będzie gotowy. Na miejscu odciski palców i wzór podpisu</span></li>}
+            ? <li className="now"><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b><span>Urząd zadzwoni, żeby umówić dzień. Pobierze odciski palców i wzór podpisu</span></li>
+            : <li className="now"><b>Wizyta: {URZEDY[S.urzad || 'radom'].nazwa}</b><span>Odciski palców i wzór podpisu. Napiszemy z propozycją terminu</span></li>}
+          <li><b>Urząd przygotuje dowód</b><span>Zwykle do 30 dni</span></li>
+          {dom
+            ? <li><b>Odbiór: bliska osoba z pełnomocnictwem</b><span>Na przykład {OSOBA.bliska}. {p('Nie musisz', 'Nie musi Pani')} wychodzić z domu</span></li>
+            : <li><b>Odbiór: {URZEDY[S.urzad || 'radom'].nazwa}</b><span>Napiszemy, gdy dowód będzie gotowy</span></li>}
         </ol>
         <p className="muted small">Obecny dowód jest ważny do {OSOBA.dowodDo}. Do tego czasu {p('możesz', 'może Pani')} go normalnie używać.</p>
-        {dom && !S.wizytaDom && S.urzad !== 'dom' && <Btn w="big" ikona="home" onClick={() => potwierdz('#/dowod/wizyta', 'wizytaDom')}>Poproś o wydanie dowodu w domu</Btn>}
-        {!dom && <Btn href="#/dowod/przypomniane" w="big" ikona="clock">Przypomnij mi o odbiorze</Btn>}
+        {!dom && ma(S, 'dom') && <Btn w="big" ikona="home" onClick={() => potwierdz('#/dowod/wizyta', 'wizytaDom')}>Poproś o wizytę urzędnika w domu</Btn>}
+        {!dom && <Btn href="#/dowod/przypomniane" w={ma(S, 'dom') ? 'second' : 'big'} ikona="clock">Przypomnij mi o wizycie</Btn>}
         <Btn href="#/start" w="second">Wróć na start</Btn>
       </>
     };
@@ -249,8 +255,9 @@ export default {
   'dowod/wizyta': ({ p }) => ({
     tytul: 'Prośba wysłana', tresc: <>
       <Gotowe>Urząd przyjął {p('Twoją', 'Pani')} prośbę</Gotowe>
-      <Lead>Gdy dowód będzie gotowy, Urząd Miasta Radomia zadzwoni {p('do Ciebie', 'do Pani')}, żeby umówić dzień wizyty.</Lead>
-      <p>Urzędnik przywiezie nowy dowód i urządzenie do pobrania odcisków palców i wzoru podpisu. Warto mieć pod ręką obecny dowód osobisty.</p>
+      <Lead>Urząd Miasta Radomia zadzwoni {p('do Ciebie', 'do Pani')}, żeby umówić dzień wizyty.</Lead>
+      <p>Urzędnik przyjedzie z urządzeniem do pobrania odcisków palców i wzoru podpisu. Warto mieć pod ręką obecny dowód osobisty.</p>
+      <p>Gotowy dowód może potem odebrać za {p('Ciebie', 'Panią')} bliska osoba z pełnomocnictwem, na przykład {OSOBA.bliska}.</p>
       <Btn href="#/start" w="big">Wróć na start</Btn>
     </>
   }),

@@ -64,7 +64,7 @@ Pasek „Pokaz” na górze przełącza między telefonem Haliny i telefonem Ann
 ## Wersja 3.1 (zrobione 11.11)
 - **Forma „Pani”** domyślnie, z wyborem w powitaniu („Jak mamy się zwracać?”) i w Pomocy. Telefon Anny po imieniu.
 - **Samodzielny wniosek o dowód**: 4 kroki (dane z rejestru, zdjęcie ze sprawdzeniem, miejsce odbioru z informacją o dostępności, podpis). Postęp zapisany po każdym kroku; przerwany wniosek wraca na start jako „Dokończ wniosek” i otwiera się od razu na właściwym kroku. Na każdym kroku wyjście: pomoc Anny albo konsultant.
-- Poprawka merytoryczna: przy wniosku przez internet odcisk palca pobiera się **przy odbiorze**, więc jest jedna wizyta, nie dwie. Dla osób, które nie mogą wyjść z domu: urzędnik przywozi dowód.
+- Poprawka merytoryczna: odciski palców i wzór podpisu pobiera się **przy składaniu wniosku**, osobiście (w urzędzie albo w domu). Odbiór osobiście; gdy urzędnik przyjął wniosek w domu, dowód może odebrać pełnomocnik.
 - Do sprawdzenia w przepisach przed pokazem: wydanie dowodu w miejscu pobytu, tłumacz PJM przy odbiorze, terminy.
 
 ## Wersja 4 (kolejny krok)

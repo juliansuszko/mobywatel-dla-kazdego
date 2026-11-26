@@ -17,7 +17,7 @@ const zakres = k => ({ p, potwierdz }) => ({
       <><b>{OSOBA.bliska} niczego nie wyśle sama.</b> Każdy wniosek najpierw trafi {p('do Ciebie', 'do Pani')} do zatwierdzenia.</>,
       <><b>Dostęp skończy się sam</b>, gdy sprawa będzie załatwiona, najpóźniej za 30 dni.</>,
       p('Możesz', 'Może Pani') + ' go odebrać w każdej chwili.',
-      ...(k === 'dowod' ? [<><b>Odcisków palców i podpisu nikt nie złoży za {p('Ciebie', 'Panią')}.</b> Przy odbiorze dowodu trzeba być osobiście, w urzędzie albo u siebie w domu.</>] : [])
+      ...(k === 'dowod' ? [<><b>Odcisków palców i podpisu nikt nie złoży za {p('Ciebie', 'Panią')}.</b> Do tego trzeba spotkać się z urzędnikiem osobiście, w urzędzie albo u siebie w domu.</>] : [])
     ]} />
     <Btn w="big" onClick={() => potwierdz('#/prosba/wyslana', 'prosba:' + k)}>Tak, poproś {OSOBA.bliskaBier}</Btn>
     <Btn href="#/prosba" w="second">Nie, wróć</Btn>
@@ -50,9 +50,15 @@ function TelefonAnny() {
     </Karta>;
   else if (S.prosba === 'dowod') tresc =
     <Karta id="a3" tag="Zatwierdzone" tagTon="ok" ikona="check" tytul="Mama zatwierdziła i wysłała wniosek">
-      <p>Urząd przygotuje dowód, zwykle w ciągu 30 dni. Mama odbierze go w urzędzie i tam zostawi odciski palców i wzór podpisu.</p>
-      <Jednorazowy w="second" tekst="Zaproponuj, że zawieziesz mamę po odbiór" toastTekst="Wysłano mamie wiadomość"
-        potem="Wysłano mamie: „Zawiozę Cię po odbiór dowodu”" />
+      {S.urzad === 'dom' ? <>
+        <p>Urzędnik przyjedzie do mamy i pobierze odciski palców i wzór podpisu. Potem urząd przygotuje dowód, zwykle w ciągu 30 dni. Gotowy dowód możesz odebrać za mamę z pełnomocnictwem.</p>
+        <Jednorazowy w="second" tekst="Zaproponuj, że będziesz u mamy w czasie wizyty" toastTekst="Wysłano mamie wiadomość"
+          potem="Wysłano mamie: „Będę u Ciebie, gdy przyjdzie urzędnik”" />
+      </> : <>
+        <p>Teraz mama pójdzie na krótką wizytę do urzędu: odciski palców i wzór podpisu. Potem urząd przygotuje dowód, zwykle w ciągu 30 dni.</p>
+        <Jednorazowy w="second" tekst="Zaproponuj, że zawieziesz mamę do urzędu" toastTekst="Wysłano mamie wiadomość"
+          potem="Wysłano mamie: „Zawiozę Cię do urzędu”" />
+      </>}
     </Karta>;
   else tresc =
     <Karta id="a4" ton="ask" tag="Nowa prośba" tagTon="ok" ikona="mail" tytul="Mama prosi o pomoc: pismo z urzędu miasta">
@@ -177,8 +183,8 @@ export default {
             lbl={S.foto ? 'Dotknij, aby zmienić' : 'Z aparatu albo z galerii (w pokazie: udawane)'}
             onClick={() => zmien(d => { d.foto = true; dopisz(d, OSOBA.bliska, 'dodała Twoje zdjęcie do wniosku.', 'dodała Pani zdjęcie do wniosku.'); })} />
         </fieldset>
-        <fieldset className="pick"><legend>2. Gdzie mama odbierze dowód</legend>
-          <Wybor wybrany ex="Urząd Miasta Radomia" lbl="Najbliżej domu mamy. Tu odbierze dowód i zostawi odciski palców i wzór podpisu." />
+        <fieldset className="pick"><legend>2. Gdzie mama złoży odciski palców i podpis</legend>
+          <Wybor wybrany ex="Urząd Miasta Radomia" lbl="Najbliżej domu mamy. Tu pójdzie na krótką wizytę, a potem odbierze dowód." />
         </fieldset>
         <Btn w="big" aria-disabled={S.foto ? undefined : 'true'} onClick={wyslij}>Wyślij mamie do zatwierdzenia</Btn>
         <p className="small muted">{S.foto ? 'Nie możesz wysłać wniosku sama. Zatwierdzi go mama.' : 'Najpierw dodaj zdjęcie.'}</p>
@@ -202,12 +208,12 @@ export default {
         ['Imię i nazwisko', OSOBA.imie + ' ' + OSOBA.nazwisko],
         ['Adres', OSOBA.adres],
         ['Zdjęcie', 'Dodane przez ' + OSOBA.bliskaBier + ', 6 listopada 2026'],
-        ['Odbiór dowodu', 'Urząd Miasta Radomia']
+        ['Wizyta i odbiór', S.trudnosci.includes('dom') ? p('Urzędnik przyjedzie do Ciebie', 'Urzędnik przyjedzie do Pani') : 'Urząd Miasta Radomia']
       ]} />
       <h2>Co będzie dalej</h2>
       <Punkty ol lista={[
+        S.trudnosci.includes('dom') ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu.</> : <><b>Krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Napiszemy z propozycją terminu.</>,
         'Urząd przygotuje dowód, zwykle w ciągu 30 dni.',
-        S.trudnosci.includes('dom') ? <><b>Urzędnik przywiezie dowód {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu.</> : <><b>Odbiór w urzędzie</b>: tam też odciski palców i wzór podpisu. To jedyna wizyta.</>,
         'Gdy dowód będzie gotowy, napiszemy ' + p('do Ciebie', 'do Pani') + ' i do ' + OSOBA.bliskaDop + '.'
       ]} />
       <Btn w="big" onClick={() => ctx.potwierdz('#/zatwierdz/gotowe', 'zatwierdz')}>Tak, wszystko się zgadza. Wyślij</Btn>
@@ -223,7 +229,7 @@ export default {
       tytul: 'Co jest nie tak', hero: ['chat', 'blue'], tresc: <>
         <H1>Co jest nie tak?</H1>
         <Lead>Napiszemy do {OSOBA.bliskaDop}, żeby to poprawiła. Wniosek nie zostanie wysłany.</Lead>
-        {['Zdjęcie mi się nie podoba', 'Chcę odebrać dowód w innym urzędzie', 'Chcę najpierw porozmawiać z ' + OSOBA.bliskaNarz]
+        {['Zdjęcie mi się nie podoba', 'Wolę inny urząd', 'Chcę najpierw porozmawiać z ' + OSOBA.bliskaNarz]
           .map(t => <Btn key={t} w="second" onClick={() => uwaga(t)}>{t}</Btn>)}
       </>
     };
@@ -239,8 +245,8 @@ export default {
     tytul: 'Wniosek wysłany', tresc: <>
       <Gotowe>Gotowe. Wniosek o dowód jest wysłany.</Gotowe>
       <Lead>{S.trudnosci.includes('dom')
-        ? <>Urząd przygotuje dowód. <b>Urzędnik przywiezie go {p('do Ciebie', 'do Pani')} do domu</b> i wtedy pobierze odciski palców i wzór podpisu.</>
-        : <>Urząd przygotuje dowód, zwykle w ciągu 30 dni. <b>Napiszemy, gdy będzie do odbioru.</b> Przy odbiorze urząd pobierze odciski palców i wzór podpisu.</>}</Lead>
+        ? <>Urząd zadzwoni, żeby umówić dzień. <b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. Gotowy dowód może odebrać {OSOBA.bliska} z pełnomocnictwem.</>
+        : <>Teraz <b>krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Napiszemy z propozycją terminu. Potem urząd przygotuje dowód, zwykle w ciągu 30 dni.</>}</Lead>
       <p>{OSOBA.bliska} dostała wiadomość, że wniosek poszedł. Jej dostęp do tej sprawy skończy się po odbiorze dowodu.</p>
       <Btn href="#/dowod/status" w="big">Zobacz, co dalej</Btn>
       <Btn href="#/dostep" w="second">Zobacz, co robiła {OSOBA.bliska}</Btn>
