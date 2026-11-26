@@ -96,7 +96,9 @@ export default {
         <b>To nic nie kosztuje.</b>
       ]} />
       <Btn href="#/pesel/potwierdz" w="big" ikona="shield">Zastrzeż mój PESEL</Btn>
-      <Btn href="#/pomoc" w="second">Najpierw zapytam {OSOBA.bliskaBier}</Btn>
+      {ctx.S.peselOdp
+        ? <p className="fit"><Ikona n="heart" /><span>{OSOBA.bliska} odpisała: „Tak, warto. To nic nie kosztuje i można cofnąć.”</span></p>
+        : <Btn href="#/pesel/zapytaj" w="second" ikona="heart">Najpierw zapytam {OSOBA.bliskaBier}</Btn>}
       <Btn href="#/start" w="plain">Nie teraz</Btn>
       <p className="source">Źródło: Rejestr Zastrzeżeń PESEL, gov.pl</p>
     </>
@@ -115,6 +117,26 @@ export default {
     </>
   }),
   'pesel/gotowe': peselGotowe,
+
+  /* pytanie do bliskiej osoby: bez dostępu do spraw, tylko wiadomość, bo decyzja należy do Haliny */
+  'pesel/zapytaj': ({ p, zmien, polaczenie }) => ({
+    tytul: 'Zapytaj ' + OSOBA.bliskaBier, hero: ['heart', 'green'], tresc: <>
+      <H1>Zapytaj {OSOBA.bliskaBier}</H1>
+      <Lead>{OSOBA.bliska} dostanie krótką wiadomość, czym jest zastrzeżenie PESEL, i będzie mogła odpisać.</Lead>
+      <p>Nie zobaczy {p('Twoich', 'Pani')} danych ani dokumentów. Decyzja i tak należy do {p('Ciebie', 'Pani')}.</p>
+      <Btn w="big" ikona="wyslij" onClick={() => { zmien(d => { d.peselPytanie = true; }); idz('#/pesel/zapytana'); }}>Wyślij pytanie do {OSOBA.bliskaDop}</Btn>
+      <Btn w="second" ikona="phone" onClick={() => polaczenie('Dzwonię do ' + OSOBA.bliskaDop + '… (połączenie udawane)', 2000)}>Zadzwoń do {OSOBA.bliskaDop}</Btn>
+      <Btn href="#/pesel" w="plain">Wróć</Btn>
+    </>
+  }),
+  'pesel/zapytana': ({ p }) => ({
+    tytul: 'Pytanie wysłane', tresc: <>
+      <Gotowe>Wysłaliśmy pytanie do {OSOBA.bliskaDop}</Gotowe>
+      <Lead>Gdy odpisze, {p('zobaczysz', 'zobaczy Pani')} odpowiedź na ekranie startowym. Do tego czasu nic się nie zmienia.</Lead>
+      <Btn href="#/start" w="big">Wróć na start</Btn>
+      <Btn href="#/anna" w="second">Pokaz: zobacz, co widzi {OSOBA.bliska}</Btn>
+    </>
+  }),
 
   /* 4. Pismo po ludzku: jedna główna czynność, reszta niżej */
   'pismo': ctx => { const { p } = ctx; return ctx.S.oplacone ? pismoGotowe(ctx) : {

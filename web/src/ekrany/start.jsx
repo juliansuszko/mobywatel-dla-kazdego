@@ -57,8 +57,12 @@ function sprawyStartu(S, p) {
   });
   if (!S.pesel) k.push({
     wiersz: ['#/pesel', 'bulb', 'Zastrzeżenie PESEL'],
-    karta: <Karta key="pesel" id="k3" ton="tip" tag={p('Czy wiesz, że…', 'Czy wie Pani, że…')} ikona="bulb" tytul={p('Możesz zastrzec swój PESEL', 'Może Pani zastrzec swój PESEL')}>
-      <p>Wtedy oszust nie weźmie kredytu na {p('Twoje', 'Pani')} dane. Zajmuje to minutę i można to cofnąć.</p>
+    karta: <Karta key="pesel" id="k3" ton="tip" tag={S.peselOdp ? OSOBA.bliska + ' odpisała' : S.peselPytanie ? 'Czekamy na odpowiedź ' + OSOBA.bliskaDop : p('Czy wiesz, że…', 'Czy wie Pani, że…')} ikona="bulb" tytul={p('Możesz zastrzec swój PESEL', 'Może Pani zastrzec swój PESEL')}>
+      <p>{S.peselOdp
+        ? <>{OSOBA.bliska}: „Tak, warto. To nic nie kosztuje i można cofnąć.”</>
+        : S.peselPytanie
+          ? <>{p('Zapytałaś', 'Zapytała Pani')} {OSOBA.bliskaBier}. Odpowiedź pokażemy tutaj.</>
+          : <>Wtedy oszust nie weźmie kredytu na {p('Twoje', 'Pani')} dane. Zajmuje to minutę i można to cofnąć.</>}</p>
       <Btn href="#/pesel" w="second">Dowiedz się więcej</Btn>
     </Karta>
   });

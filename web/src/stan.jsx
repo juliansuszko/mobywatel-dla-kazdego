@@ -8,6 +8,7 @@ const DOMYSLNY = {
   onboarded: false, scale: 1, contrast: false, voice: false, pesel: false, oplacone: false, przypomnienie: null,
   prosba: null, wniosek: 'brak', dostep: false, uwagi: null, foto: false, log: [],
   trudnosci: [], duze: false, prosty: false, wizytaDom: false,
+  peselPytanie: false, peselOdp: false, /* Halina zapytała Annę o zastrzeżenie PESEL; Anna odpisała */
   ws: null, /* samodzielny wniosek w toku: {krok, foto, urzad, tlumacz} */
   urzad: 'radom', /* gdzie odbiór nowego dowodu */
   forma: 'pani' /* 'pani' | 'ty': jak aplikacja zwraca się do Haliny; domyślnie z szacunkiem */

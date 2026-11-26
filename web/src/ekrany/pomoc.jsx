@@ -33,9 +33,21 @@ function Jednorazowy({ w, ikona, tekst, potem, toastTekst }) {
 }
 
 function TelefonAnny() {
-  const { S, polaczenie } = useStan();
+  const { S, polaczenie, zmien, toast } = useStan();
+  /* pytanie mamy o PESEL: zwykła wiadomość, bez dostępu do jej spraw */
+  const pytanie = S.peselPytanie && !S.pesel && (S.peselOdp
+    ? <Karta id="ap" tag="Odpisano" tagTon="ok" ikona="check" tytul="Odpisałaś mamie w sprawie PESEL">
+        <p>„Tak, warto. To nic nie kosztuje i można cofnąć.” Mama zobaczy to na swoim ekranie startowym.</p>
+      </Karta>
+    : <Karta id="ap" ton="ask" tag="Pytanie od mamy" tagTon="ok" ikona="shield" tytul="Mama pyta: czy zastrzec PESEL?">
+        <p>Aplikacja podpowiedziała mamie, że może zastrzec PESEL. Wtedy nikt nie weźmie kredytu na jej dane. To nic nie kosztuje i można to cofnąć w każdej chwili.</p>
+        <p className="muted small">Nie widzisz danych mamy. Decyzję podejmie mama.</p>
+        <Btn onClick={() => { zmien(d => { d.peselOdp = true; }); toast('Wysłano mamie odpowiedź'); }}>Odpisz: „Tak, warto”</Btn>
+        <Btn w="second" ikona="phone" onClick={() => polaczenie('Dzwonię do mamy… (połączenie udawane)', 2000)}>Zadzwoń do mamy</Btn>
+      </Karta>);
   let tresc;
-  if (!S.dostep) tresc = <>
+  if (!S.dostep && pytanie) tresc = null;
+  else if (!S.dostep) tresc = <>
     <Lead>Nie masz teraz próśb o pomoc od mamy.</Lead>
     <p className="muted">W pokazie: wróć na telefon Haliny i poproś Annę o pomoc w zakładce Pomoc.</p>
   </>;
@@ -67,7 +79,7 @@ function TelefonAnny() {
       <Jednorazowy w="second" tekst="Przypomnij mamie o płatności" toastTekst="Mama dostanie przypomnienie"
         potem="Mama dostanie przypomnienie 14 listopada" />
     </Karta>;
-  return <><H1>Dzień dobry, Anno</H1>{tresc}</>;
+  return <><H1>Dzień dobry, Anno</H1>{pytanie}{tresc}</>;
 }
 
 export default {
