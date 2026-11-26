@@ -81,7 +81,7 @@ function Odbior() {
       const u = URZEDY[k];
       return <Wybor key={k} wybrany={wybrany === k}
         ex={k === 'dom' ? p('U Ciebie w domu (tryb specjalny)', 'U Pani w domu (tryb specjalny)') : u.nazwa}
-        lbl={k === 'dom' ? 'Tylko gdy ciężka choroba albo niepełnosprawność nie pozwala przyjść do urzędu. Razem z wnioskiem wyślemy prośbę o wizytę urzędnika, a urząd zadzwoni, żeby ją ustalić. Gotowy dowód odbierze wtedy za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.' : u.gdzie + '. ' + u.dostep.join(', ') + '.'}
+        lbl={k === 'dom' ? 'Tylko gdy ciężka choroba albo niepełnosprawność nie pozwala przyjść do urzędu. Razem z wnioskiem wyślemy prośbę o wizytę urzędnika, a urząd zadzwoni, żeby ją ustalić. Gotowy dowód odbierze wtedy za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.' : u.gdzie + '. Dostępność: ' + u.dostep.join(', ') + '.'}
         onClick={() => zmien(d => { d.ws = { ...d.ws, urzad: k }; })} />;
     })}
     {wybrany !== 'dom' && <Zaznacz wl={tlumacz} ikona="ucho" tytul="Tłumacz języka migowego w urzędzie"
