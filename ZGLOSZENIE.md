@@ -26,7 +26,7 @@ Nasza odpowiedź: aplikacja dopasowuje się do człowieka, a nie odwrotnie.
 
 2. Nie trzeba wiedzieć, o co zapytać. Ekran startowy sam pokazuje, co jest ważne teraz: termin płatności, kończący się dowód, możliwość zastrzeżenia PESEL.
 
-3. Jedna sprawa od początku do końca: nowy dowód. Wniosek w 4 krokach z danymi z rejestru, sprawdzeniem zdjęcia i wyborem urzędu (z informacją o dostępności budynku) albo wizyty urzędnika w domu. Postęp zapisuje się po każdym kroku, a przerwany wniosek wraca na start jako „Dokończ”. Aplikacja mówi wprost, że odcisków palców i wzoru podpisu nikt nie złoży za nas.
+3. Jedna sprawa od początku do końca: nowy dowód. Wniosek w 4 krokach z danymi z rejestru, sprawdzeniem zdjęcia i wyborem urzędu (z informacją o dostępności budynku) albo, przy ciężkiej chorobie lub niepełnosprawności, wizyty urzędnika w domu w trybie specjalnym. Postęp zapisuje się po każdym kroku, a przerwany wniosek wraca na start jako „Dokończ”. Aplikacja mówi wprost, że odcisków palców i wzoru podpisu nikt nie złoży za nas.
 
 4. Pomoc bliskiej osoby bez pożyczania hasła. Córka widzi tylko jedną sprawę, niczego nie wyśle sama, każdy jej krok trafia do dziennika, a dostęp wygasa.
 

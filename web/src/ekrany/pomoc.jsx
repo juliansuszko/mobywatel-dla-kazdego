@@ -212,7 +212,7 @@ export default {
       ]} />
       <h2>Co będzie dalej</h2>
       <Punkty ol lista={[
-        S.trudnosci.includes('dom') ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu.</> : <><b>Krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Napiszemy z propozycją terminu.</>,
+        S.trudnosci.includes('dom') ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> w trybie specjalnym i pobierze odciski palców i wzór podpisu. Urząd zadzwoni, żeby ustalić wizytę.</> : <><b>Krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Napiszemy z propozycją terminu.</>,
         'Urząd przygotuje dowód, zwykle w ciągu 30 dni.',
         'Gdy dowód będzie gotowy, napiszemy ' + p('do Ciebie', 'do Pani') + ' i do ' + OSOBA.bliskaDop + '.'
       ]} />
@@ -245,7 +245,7 @@ export default {
     tytul: 'Wniosek wysłany', tresc: <>
       <Gotowe>Gotowe. Wniosek o dowód jest wysłany.</Gotowe>
       <Lead>{S.trudnosci.includes('dom')
-        ? <>Urząd zadzwoni, żeby umówić dzień. <b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. Gotowy dowód może odebrać {OSOBA.bliska} z pełnomocnictwem.</>
+        ? <>Razem z wnioskiem poszła prośba o wizytę w domu. Urząd zadzwoni, żeby ją ustalić. <b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. Gotowy dowód może odebrać {OSOBA.bliska} z pełnomocnictwem.</>
         : <>Teraz <b>krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Napiszemy z propozycją terminu. Potem urząd przygotuje dowód, zwykle w ciągu 30 dni.</>}</Lead>
       <p>{OSOBA.bliska} dostała wiadomość, że wniosek poszedł. Jej dostęp do tej sprawy skończy się po odbiorze dowodu.</p>
       <Btn href="#/dowod/status" w="big">Zobacz, co dalej</Btn>

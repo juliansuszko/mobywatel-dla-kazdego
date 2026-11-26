@@ -9,7 +9,7 @@ const OTWARTE = [
     'To, że ktoś nie widzi albo nie wychodzi z domu, jest informacją wrażliwą. W prototypie zostaje tylko w przeglądarce.',
     'W prawdziwej usłudze trzeba rozstrzygnąć, czy w ogóle ją przechowywać, gdzie i kto może ją zobaczyć.'],
   ['Prawo sprawdziliśmy tylko częściowo.',
-    'Wiemy, że wniosku o dowód nie złoży za dorosłego pełnomocnik, bo odciski palców i wzór podpisu trzeba złożyć osobiście, w urzędzie albo w domu. Gotowy dowód pełnomocnik odbierze tylko w szczególnych przypadkach, na przykład gdy urzędnik przyjął wniosek w domu. Bliska osoba może za to pomóc przygotować wniosek.',
+    'Wiemy, że wniosku o dowód nie złoży za dorosłego pełnomocnik, bo odciski palców i wzór podpisu trzeba złożyć osobiście, w urzędzie albo w domu. Gotowy dowód pełnomocnik odbierze tylko w szczególnych przypadkach, na przykład gdy urzędnik przyjął wniosek w domu w trybie specjalnym, przeznaczonym dla osób, które przez ciężką chorobę albo niepełnosprawność nie mogą przyjść do urzędu. Bliska osoba może za to pomóc przygotować wniosek.',
     'Przed wdrożeniem każdy taki komunikat musi sprawdzić prawnik i urząd.'],
   ['Prosty język to dodatkowa praca.',
     'Każde pismo w dwóch wersjach, urzędowej i prostej, to więcej pracy dla urzędów. Automatyczne tłumaczenie przez model językowy kusi, ale potrafi zgubić kwotę albo termin.',

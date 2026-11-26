@@ -80,8 +80,8 @@ function Odbior() {
     {opcje.map(k => {
       const u = URZEDY[k];
       return <Wybor key={k} wybrany={wybrany === k}
-        ex={k === 'dom' ? p('U Ciebie w domu', 'U Pani w domu') : u.nazwa}
-        lbl={k === 'dom' ? 'Urzędnik przyjedzie z urządzeniem do odcisków palców. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść. Gotowy dowód odbierze wtedy za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.' : u.gdzie + '. ' + u.dostep.join(', ') + '.'}
+        ex={k === 'dom' ? p('U Ciebie w domu (tryb specjalny)', 'U Pani w domu (tryb specjalny)') : u.nazwa}
+        lbl={k === 'dom' ? 'Tylko gdy ciężka choroba albo niepełnosprawność nie pozwala przyjść do urzędu. Razem z wnioskiem wyślemy prośbę o wizytę urzędnika, a urząd zadzwoni, żeby ją ustalić. Gotowy dowód odbierze wtedy za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.' : u.gdzie + '. ' + u.dostep.join(', ') + '.'}
         onClick={() => zmien(d => { d.ws = { ...d.ws, urzad: k }; })} />;
     })}
     {wybrany !== 'dom' && <Zaznacz wl={tlumacz} ikona="ucho" tytul="Tłumacz języka migowego w urzędzie"
@@ -179,7 +179,7 @@ export default {
       tytul: 'Wniosek wysłany', tresc: <>
         <Gotowe>Gotowe. Wniosek jest wysłany.</Gotowe>
         <Lead>{dom
-          ? <>Teraz urząd zadzwoni, żeby umówić dzień. Urzędnik przyjedzie {p('do Ciebie', 'do Pani')} i pobierze odciski palców i wzór podpisu.</>
+          ? <>Razem z wnioskiem poszła prośba o wizytę w domu. Urząd zadzwoni, żeby ją ustalić. Urzędnik przyjedzie {p('do Ciebie', 'do Pani')} i pobierze odciski palców i wzór podpisu.</>
           : <>Teraz krótka wizyta: {URZEDY[S.urzad || 'radom'].nazwa}. Tam {p('złożysz', 'złoży Pani')} odciski palców i wzór podpisu. {p('Napiszemy do Ciebie', 'Napiszemy do Pani')} z propozycją terminu.</>}</Lead>
         <p>Potem urząd przygotuje dowód, zwykle w ciągu 30 dni. {dom
           ? 'Gotowy dowód może odebrać za ' + p('Ciebie', 'Panią') + ' bliska osoba z pełnomocnictwem.'

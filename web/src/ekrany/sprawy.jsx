@@ -204,7 +204,7 @@ export default {
         <Punkty ol lista={[
           <><b>Wniosek w aplikacji</b>, około 5 minut. Dane wpiszemy {p('za Ciebie', 'za Panią')}.</>,
           dom
-            ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. Tak można, gdy choroba albo niepełnosprawność nie pozwala przyjść do urzędu.</>
+            ? <><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b> i pobierze odciski palców i wzór podpisu. To tryb specjalny: tylko gdy ciężka choroba albo niepełnosprawność nie pozwala przyjść do urzędu. Prośbę wyślemy razem z wnioskiem.</>
             : <><b>Krótka wizyta w urzędzie</b>: odciski palców i wzór podpisu. Tego nikt nie zrobi za {p('Ciebie', 'Panią')}.</>,
           <><b>Urząd przygotuje dowód</b>, zwykle w ciągu 30 dni.</>,
           dom
@@ -238,7 +238,7 @@ export default {
         <ol className="timeline">
           <li className="done"><b>Wniosek wysłany</b><span>Dziś</span></li>
           {dom
-            ? <li className="now"><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b><span>Urząd zadzwoni, żeby umówić dzień. Pobierze odciski palców i wzór podpisu</span></li>
+            ? <li className="now"><b>Urzędnik przyjedzie {p('do Ciebie', 'do Pani')}</b><span>Tryb specjalny. Urząd zadzwoni, żeby ustalić wizytę. Urzędnik pobierze odciski palców i wzór podpisu</span></li>
             : <li className="now"><b>Wizyta: {URZEDY[S.urzad || 'radom'].nazwa}</b><span>Odciski palców i wzór podpisu. Napiszemy z propozycją terminu</span></li>}
           <li><b>Urząd przygotuje dowód</b><span>Zwykle do 30 dni</span></li>
           {dom
@@ -256,7 +256,7 @@ export default {
     tytul: 'Prośba wysłana', tresc: <>
       <Gotowe>Urząd przyjął {p('Twoją', 'Pani')} prośbę</Gotowe>
       <Lead>Urząd Miasta Radomia zadzwoni {p('do Ciebie', 'do Pani')}, żeby umówić dzień wizyty.</Lead>
-      <p>Urzędnik przyjedzie z urządzeniem do pobrania odcisków palców i wzoru podpisu. Warto mieć pod ręką obecny dowód osobisty.</p>
+      <p>To tryb specjalny dla osób, które przez ciężką chorobę albo niepełnosprawność nie mogą przyjść do urzędu. Urzędnik przyjedzie z urządzeniem do pobrania odcisków palców i wzoru podpisu. Warto mieć pod ręką obecny dowód osobisty.</p>
       <p>Gotowy dowód może potem odebrać za {p('Ciebie', 'Panią')} bliska osoba z pełnomocnictwem, na przykład {OSOBA.bliska}.</p>
       <Btn href="#/start" w="big">Wróć na start</Btn>
     </>

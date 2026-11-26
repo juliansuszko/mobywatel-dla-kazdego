@@ -50,7 +50,7 @@ function sprawyStartu(S, p) {
     wiersz: ['#/dowod', 'id', 'Nowy dowód: obecny ważny do 12 stycznia'],
     karta: <Karta key="dowod" id="k2" tag="Ważny do 12 stycznia" ikona="id" tytul={'Kończy się ' + p('Twój', 'Pani') + ' dowód osobisty'}>
       <p>{dom
-        ? <>Nowy dowód da się załatwić <b>bez wychodzenia z domu</b>: wniosek w aplikacji, urzędnik przyjdzie {p('do Ciebie', 'do Pani')}, a dowód odbierze bliska osoba.</>
+        ? <>Gdy choroba albo niepełnosprawność nie pozwala przyjść do urzędu, nowy dowód da się załatwić <b>bez wychodzenia z domu</b>: wniosek w aplikacji, urzędnik przyjdzie {p('do Ciebie', 'do Pani')}, a dowód odbierze bliska osoba.</>
         : <>Jest ważny do <b>{OSOBA.dowodDo}</b>. Warto zacząć wcześniej, bo trzeba dwa razy pójść do urzędu.</>}</p>
       <Btn href="#/dowod" w="second">Co muszę zrobić?</Btn>
     </Karta>
