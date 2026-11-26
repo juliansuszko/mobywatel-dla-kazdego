@@ -51,7 +51,7 @@ export default {
       <h2>Jak to sprawdzamy</h2>
       <Punkty lista={[
         'Automatyczny test dostępności (axe-core) na wszystkich ekranach, w zwykłym trybie i w wysokim kontraście.',
-        'Tekst rośnie razem z ustawieniami telefonu, a przyciski mają co najmniej 56 pikseli wysokości.',
+        'Tekst rośnie razem z ustawieniami telefonu, a główne przyciski mają co najmniej 56 pikseli wysokości.',
         'Każdą ścieżkę przeszliśmy ręcznie w obu formach zwracania się i z różnymi trudnościami.'
       ]} />
 

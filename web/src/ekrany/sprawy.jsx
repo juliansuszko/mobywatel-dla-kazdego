@@ -40,7 +40,7 @@ const pismoGotowe = ({ p, toast }) => ({
 
 const LIST = `Szanowna Pani,
 
-uprzejmie przypominam, iż zgodnie z decyzją ustalającą wysokość zobowiązania podatkowego w łącznym zobowiązaniu pieniężnym na rok 2026, termin płatności IV raty podatku od nieruchomości przypada na dzień 15 listopada 2026 r. Kwota raty wynosi 230,00 zł.
+uprzejmie przypominam, iż zgodnie z decyzją ustalającą wysokość podatku od nieruchomości na rok 2026, termin płatności IV raty podatku przypada na dzień 15 listopada 2026 r. Kwota raty wynosi 230,00 zł.
 
 W przypadku niedotrzymania terminu płatności od zaległości podatkowej naliczane będą odsetki za zwłokę zgodnie z art. 53 ustawy z dnia 29 sierpnia 1997 r. Ordynacja podatkowa.
 
@@ -158,7 +158,7 @@ export default {
           <div className="fact"><span>Ile zapłacić</span><b>{PISMO.kwota}</b></div>
           <div className="fact"><span>Do kiedy</span><b>{PISMO.termin}</b></div>
         </div>
-        <p>Po terminie urząd doliczy niewielkie odsetki. Nic więcej nie trzeba robić.</p>
+        <p>Po terminie urząd może doliczyć odsetki. Nic więcej nie trzeba robić.</p>
       </>}
       <Btn href="#/pismo/zaplac" w="big" ikona="card">Zapłać {PISMO.kwota}</Btn>
       <Btn href="#/pismo/przypomnij" w="second" ikona="clock">Przypomnij mi później</Btn>

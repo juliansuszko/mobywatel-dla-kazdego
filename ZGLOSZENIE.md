@@ -34,7 +34,7 @@ Nasza odpowiedź: aplikacja dopasowuje się do człowieka, a nie odwrotnie.
 
 Przewidywalnie, bez ślepych uliczek. Wyjaśnienia pism piszą ludzie, a w prawdziwej usłudze przygotowałby je urząd razem z pismem. Gdy aplikacja nie zrozumie zdania wpisanego własnymi słowami, proponuje listę spraw albo rozmowę z człowiekiem.
 
-Dostępność sprawdzona, nie tylko obiecana. Tekst rośnie razem z ustawieniami telefonu, przyciski mają co najmniej 56 pikseli wysokości, jest czytanie na głos i wysoki kontrast. Automatyczny test axe-core: 0 błędów na wszystkich ekranach, w zwykłym trybie i w wysokim kontraście.
+Dostępność sprawdzona, nie tylko obiecana. Tekst rośnie razem z ustawieniami telefonu, główne przyciski mają co najmniej 56 pikseli wysokości, jest czytanie na głos i wysoki kontrast. Automatyczny test axe-core: 0 błędów na wszystkich ekranach, w zwykłym trybie i w wysokim kontraście.
 
 Uczciwie o granicach. Ekran „O projekcie” wymienia problemy, których nie rozwiązujemy: możliwe nadużycia pomocy bliskiej osoby, dane o trudnościach jako dane o zdrowiu, osoby bez smartfona.
 

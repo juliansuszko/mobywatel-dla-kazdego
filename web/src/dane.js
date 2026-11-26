@@ -1,7 +1,7 @@
 /* Dane pokazowe. Wszystkie osoby i dokumenty są fikcyjne. */
 
 export const OSOBA = {
-  imie: 'Halina', wolacz: 'Halino', nazwisko: 'Nowicka', pesel: '50031412345', urodzona: '14 marca 1950',
+  imie: 'Halina', wolacz: 'Halino', nazwisko: 'Nowicka', pesel: '50031412346', urodzona: '14 marca 1950',
   dowod: 'AYK 204517', dowodDo: '12 stycznia 2027', adres: 'ul. Słoneczna 4 m. 2, 26-600 Radom',
   bliska: 'Anna', bliskaBier: 'Annę', bliskaDop: 'Anny', bliskaCel: 'Annie', bliskaNarz: 'Anną', bliskaRola: 'córka'
 };
