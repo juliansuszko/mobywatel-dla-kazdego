@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# wcześniejsza wersja w czystym JS, tylko do porównania lokalnie
+app/
+# notatki robocze
+TEST-Z-SENIOREM.md
